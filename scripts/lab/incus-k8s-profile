@@ -1,6 +1,5 @@
 config:
   boot.autostart: "true"
-  boot.autostart.delay: 100
   limits.cpu: "2"
   limits.memory: 2GB
   limits.memory.swap: "false"
@@ -8,9 +7,6 @@ config:
   raw.lxc: |-
     lxc.apparmor.profile=unconfined
     lxc.cap.drop=
-    lxc.cgroup.devices.allow=a
-    lxc.mount.auto=proc:rw sys:rw
-    lxc.mount.entry=/dev/kmsg dev/kmsg none defaults,bind,create=file
   security.nesting: "true"
   security.privileged: "true"
 description: K8s profile
@@ -19,6 +15,7 @@ devices:
     source: /boot
     path: /boot
     type: disk
+    readonly: "true"
   eth0:
     name: eth0
     network: incusbr0

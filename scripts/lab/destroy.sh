@@ -12,12 +12,12 @@ do
   incus delete $instance
 done
 
-incus profile delete k8s \
-  && incus profile delete haproxy \
-  && incus profile delete base \
-  && incus image delete base \
-  && incus network delete incusbr0 \
-  && incus storage delete default
+incus profile delete k8s
+incus profile delete haproxy
+incus profile delete base
+incus image delete base
+incus network delete incusbr0
+incus storage delete default
 sudo -A rm /etc/sysctl.d/99-ksp.conf
 
 if [ -d ~/.kube ]; then rm -r ~/.kube; fi

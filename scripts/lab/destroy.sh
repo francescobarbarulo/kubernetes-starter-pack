@@ -13,7 +13,7 @@ do
 done
 
 incus profile delete k8s \
-  && incus profile delete haproxy
+  && incus profile delete haproxy \
   && incus profile delete base \
   && incus image delete base \
   && incus network delete incusbr0 \
